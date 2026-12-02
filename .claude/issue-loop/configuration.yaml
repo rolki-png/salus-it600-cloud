@@ -1,0 +1,60 @@
+# Trusted issue loop: secret-free configuration. The runbook is the
+# trusted-issue-loop skill; this file only holds the values it asks for.
+
+repository:
+  url: https://github.com/rolki-png/salus-it600-cloud
+  default_branch: main
+
+intake:
+  # Read in this order. Upstream is read-only for us: triage there never
+  # posts a comment unless the operator approves that one comment in chat.
+  - kind: github-issue
+    repo: Peterka35/salus-it600-cloud
+    recognise: open issues with no verdict in the operations log
+    source_writes: ask-each-time
+  - kind: github-issue
+    repo: rolki-png/salus-it600-cloud
+    recognise: open issues without the "loop:triaged" label
+    source_writes: allowed
+
+triage_identity:
+  github: rolki-png            # only this account's comments carry trusted markers
+  chat: this assistant in the operator's chat
+
+operations_surface: run page per run, linked from the operator's chat
+artifact_dir: ~/.cache/salus-issue-loop   # never inside the repo
+artifact_retention_hours: 168
+
+control_adapter:
+  skill: ha-salus-control
+  status: blocked    # no HA access token yet; see the skill's Preconditions
+repro_enabled: false # flip only after the setup-checklist adapter check passes
+
+feature_map: .claude/issue-loop/feature-map.md
+routing_map: .claude/issue-loop/routing.md
+
+pull_requests: draft-only
+owner_mentions: off
+
+markers:
+  bug: "[loop:bug]"
+  bug_tracked: "[loop:bug] tracker={url}"
+  performance: "[loop:performance]"
+  performance_tracked: "[loop:performance] tracker={url}"
+  other: "[loop:other]"
+
+budgets_minutes:
+  poll_seconds: 45
+  verdict_wait: 45
+  triage_follow_up: 10
+  triage_total: 30
+  repro: 60
+  rejection_window: 10
+  fix: 90
+  operations_follow_up: 45
+
+models:
+  triage: opus
+  repro: opus
+  code: opus
+  media_review: sonnet   # different family from the coordinator where possible
