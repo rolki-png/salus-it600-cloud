@@ -1,5 +1,7 @@
 # Salus iT600 Cloud Integration
 
+> **This repository is retired.** Its work, including the MQTT connection fixes, the TLA+ model and the C900T, TRV3RF, SP600 and Smart_Relay support, now lives in [rolki-png/ha-salus-it600-cloud](https://github.com/rolki-png/ha-salus-it600-cloud). In HACS, remove this custom repository, add that one, and download its latest release. Both use the domain `salus_it600_cloud`, so the integration's config entry carries over. Report issues there.
+
 This repository contains a full-featured Home Assistant integration for Salus iT600 smart home devices via the Salus Cloud API.
 
 ## Quick Links
